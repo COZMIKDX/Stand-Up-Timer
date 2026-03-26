@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://7iqs2yd47ij7"]
+
+[ext_resource type="Script" uid="uid://b6kj0mtxaa8k1" path="res://standup_timer.gd" id="1_wacs2"]
+[ext_resource type="Script" uid="uid://c7o2a3ydj3p6k" path="res://time_display.gd" id="2_56gse"]
+[ext_resource type="SpriteFrames" uid="uid://m6h16gb41ggr" path="res://spriteframes/spinning-maxwell-spriteframe.tres" id="2_wacs2"]
+[ext_resource type="Script" uid="uid://1uegxtg2tur0" path="res://cat.gd" id="4_veoif"]
+[ext_resource type="AudioStream" uid="uid://g4122vhsbjgu" path="res://audio/Stock Market.mp3" id="5_e5r33"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_veoif"]
+bg_color = Color(0.2627451, 0.2901961, 0.3372549, 0.92941177)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8fhqw"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_i70vu"]
+line_spacing = 0.0
+font_size = 28
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_56gse"]
+
+[node name="Control" type="Control" unique_id=1564176047]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wacs2")
+sit_time = 0.12
+stand_time = 0.08
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=585238059]
+layout_mode = 0
+offset_right = 65.0
+offset_bottom = 49.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_veoif")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=398858469]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer" unique_id=94241286]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=394209649]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="StartPauseButton" type="Button" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=240329333]
+layout_mode = 2
+toggle_mode = true
+text = "Start"
+
+[node name="RestartButton" type="Button" parent="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1693123768]
+layout_mode = 2
+text = "Restart"
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1466397972]
+layout_mode = 2
+theme_override_constants/separation = 31
+theme_override_styles/separator = SubResource("StyleBoxEmpty_8fhqw")
+
+[node name="TimeDisplay" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1209539614]
+layout_mode = 2
+text = "TI:ME
+"
+label_settings = SubResource("LabelSettings_i70vu")
+horizontal_alignment = 1
+vertical_alignment = 1
+max_lines_visible = 1
+script = ExtResource("2_56gse")
+
+[node name="Timer" type="Timer" parent="PanelContainer/MarginContainer/HBoxContainer/TimeDisplay" unique_id=1738763268]
+one_shot = true
+
+[node name="VSeparator2" type="VSeparator" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1170435627]
+layout_mode = 2
+theme_override_constants/separation = 20
+theme_override_styles/separator = SubResource("StyleBoxEmpty_56gse")
+
+[node name="CatContainer" type="Control" parent="PanelContainer/MarginContainer/HBoxContainer" unique_id=1045535811]
+custom_minimum_size = Vector2(87, 61)
+layout_mode = 2
+
+[node name="cat" type="AnimatedSprite2D" parent="PanelContainer/MarginContainer/HBoxContainer/CatContainer" unique_id=604652338]
+scale = Vector2(0.44776118, 0.4477612)
+sprite_frames = ExtResource("2_wacs2")
+centered = false
+script = ExtResource("4_veoif")
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=701198445]
+stream = ExtResource("5_e5r33")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="toggled" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/StartPauseButton" to="." method="_on_start_stop_button_toggled"]
+[connection signal="pressed" from="PanelContainer/MarginContainer/HBoxContainer/VBoxContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="timeout" from="PanelContainer/MarginContainer/HBoxContainer/TimeDisplay/Timer" to="." method="_on_timer_timeout"]
